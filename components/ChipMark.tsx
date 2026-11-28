@@ -1,6 +1,13 @@
 // The group's pixel "chip" mark, drawn on a 9×9 grid so it stays sharp
 // at any size. Colour comes from the text colour of the parent.
-export default function ChipMark({ className = "" }: { className?: string }) {
+// `hollow` leaves the centre empty (used for the navbar logo).
+export default function ChipMark({
+  className = "",
+  hollow = false,
+}: {
+  className?: string;
+  hollow?: boolean;
+}) {
   return (
     <svg
       viewBox="0 0 9 9"
@@ -9,7 +16,9 @@ export default function ChipMark({ className = "" }: { className?: string }) {
       className={className}
     >
       {/* dark core */}
-      <rect x="2" y="2" width="5" height="5" className="fill-on-surface" />
+      {!hollow && (
+        <rect x="2" y="2" width="5" height="5" className="fill-on-surface" />
+      )}
       <g fill="currentColor">
         {/* top */}
         <rect x="2" y="1" width="5" height="1" />

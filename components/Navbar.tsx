@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import ChipMark from "@/components/ChipMark";
 
 const NAV_LINKS = [
   { name: "About", href: "/", badge: "01" },
@@ -38,11 +39,7 @@ export default function Navbar() {
     <header className="fixed left-1/2 top-0 z-50 w-full max-w-7xl -translate-x-1/2 rounded-b-[2rem] px-4 py-3 glass-nav backdrop-blur-md shadow-xl shadow-purple-900/5 sm:px-6 sm:py-4">
       <div className="flex w-full items-center justify-between gap-3">
         <Link href="/" className="flex items-center gap-3">
-          <img
-            className="h-10 w-auto mix-blend-multiply"
-            alt="AWS Cloud Clubs MAIT Logo"
-            src="/logo/aws-cloud-clubs-logo.jpeg"
-          />
+          <ChipMark hollow className="h-10 w-10 shrink-0 text-primary" />
           <span className="text-lg font-black tracking-tight text-on-primary-container font-headline sm:text-2xl">
             AWSBC MAIT
           </span>
